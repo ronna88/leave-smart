@@ -37,9 +37,17 @@ interface CompanyFormProps {
   company?: Empresa | null;
   isOpen: boolean;
   setIsOpen: (isOpen: boolean) => void;
+  onSuccess: () => void;
+  onError: (message: string) => void;
 }
 
-const CompanyForm = ({ company, isOpen, setIsOpen }: CompanyFormProps) => {
+const CompanyForm = ({
+  company,
+  isOpen,
+  setIsOpen,
+  onSuccess,
+  onError,
+}: CompanyFormProps) => {
   const form = useForm<FormSchema>({
     resolver: zodResolver(formSchema),
     defaultValues: company || {
@@ -54,13 +62,24 @@ const CompanyForm = ({ company, isOpen, setIsOpen }: CompanyFormProps) => {
   const isUpdate = Boolean(company);
 
   const onSubmit = async (data: FormSchema) => {
-    console.log("data", data);
     try {
       await upsertCompany({ ...data });
       setIsOpen(false);
       form.reset();
+      onSuccess();
     } catch (error) {
-      console.error(error);
+      console.log(error);
+      if (
+        error instanceof Error &&
+        error.message.includes("Unique constraint failed on the fields:")
+      ) {
+        const e = error.message.split("(`")[1].split("`")[0];
+        onError(
+          "Erro: " + e.toLocaleUpperCase() + " já cadastrado em nosso sistema",
+        );
+      } else {
+        onError("Ocorreu um erro ao salvar os dados");
+      }
     }
   };
 
