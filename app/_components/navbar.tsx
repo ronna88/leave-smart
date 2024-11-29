@@ -50,6 +50,16 @@ const Navbar = () => {
         >
           Férias
         </Link>
+        <Link
+          href="/period"
+          className={
+            pathname === "/period"
+              ? "font-bold text-primary"
+              : "text-muted-foreground"
+          }
+        >
+          Períodos Aquisitivos
+        </Link>
       </div>
       <UserButton showName />
     </nav>

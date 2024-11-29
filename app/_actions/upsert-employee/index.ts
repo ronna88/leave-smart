@@ -29,16 +29,9 @@ export const upsertEmployee = async (params: UpsertEmployeeParams) => {
       select: { dataAdmissao: true },
     });
 
-    console.log("dataAdmissaoExistente", dataAdmissaoExistente);
-    console.log("params.dataAdmissao", params.dataAdmissao);
     dataAdmissaoAlterada =
       dataAdmissaoExistente?.dataAdmissao.toISOString() !==
       new Date(params.dataAdmissao).toISOString();
-
-    console.log("dataAdmissaoAlterada", dataAdmissaoAlterada);
-    console.log(
-      dataAdmissaoExistente?.dataAdmissao !== new Date(params.dataAdmissao),
-    );
 
     if (dataAdmissaoAlterada) {
       await db.$transaction([
@@ -50,29 +43,30 @@ export const upsertEmployee = async (params: UpsertEmployeeParams) => {
         }),
       ]);
     }
-  }
 
-  await db.funcionario.upsert({
-    update: {
-      ...params,
-      empresa: { connect: { userId } },
-      ...(dataAdmissaoAlterada && {
+    await db.funcionario.update({
+      where: { id: params.id },
+      data: {
+        ...params,
+        ...(dataAdmissaoAlterada && {
+          periodosAquisitivos: {
+            create: gerarPeriodosAquisitivos(params.dataAdmissao),
+          },
+        }),
+      },
+    });
+    revalidatePath("/employee");
+  } else {
+    await db.funcionario.create({
+      data: {
+        ...params,
+        empresa: { connect: { userId } },
         periodosAquisitivos: {
           create: gerarPeriodosAquisitivos(params.dataAdmissao),
         },
-      }),
-    },
-    create: {
-      name: params.name,
-      cpf: params.cpf,
-      dataAdmissao: params.dataAdmissao,
-      empresa: { connect: { userId } },
-      periodosAquisitivos: {
-        create: gerarPeriodosAquisitivos(params.dataAdmissao),
       },
-    },
-    where: { id: params.id, cpf: params.cpf },
-  });
+    });
+  }
 
   revalidatePath("/employee");
 };

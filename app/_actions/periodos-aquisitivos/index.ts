@@ -20,7 +20,13 @@ export function gerarPeriodosAquisitivos(dataAdmissao: Date) {
     ) {
       status = "Vencido";
     } else {
-      status = "Aberto";
+      if (fimPeriodo < hoje && addMonths(fimPeriodo, 11) > hoje) {
+        status = "Pendente";
+      }
+
+      if (fimPeriodo > hoje) {
+        status = "Aberto";
+      }
     }
 
     periodos.push({

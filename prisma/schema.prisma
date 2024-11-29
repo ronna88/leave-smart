@@ -31,7 +31,7 @@ model Funcionario {
   empresaId             String
   empresa               Empresa             @relation(fields: [empresaId], references: [id])
   name                  String
-  cpf                   String              @unique
+  cpf                   String
   dataAdmissao          DateTime
   dataUltimaFerias      DateTime?
   diasFeriasDisponiveis Int                 @default(30)
