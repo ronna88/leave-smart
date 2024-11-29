@@ -66,7 +66,7 @@ const EmployeeForm = ({
 
   const isUpdate = Boolean(id);
 
-  console.log(isUpdate);
+  console.log("isUpdate: ", isUpdate);
   console.log(defaultValues);
   return (
     <>

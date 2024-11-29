@@ -6,7 +6,7 @@ import { db } from "@/app/_lib/prisma";
 import { revalidatePath } from "next/cache";
 
 interface UpsertCompanyProps {
-  id?: number;
+  id?: string;
   name: string;
   cnpj: string;
   address: string;

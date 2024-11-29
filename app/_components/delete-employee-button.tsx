@@ -15,7 +15,7 @@ import {
 import { deleteEmployee } from "../_actions/delete-employee";
 
 interface DeleteEmployeeButtonProps {
-  employeeId: number;
+  employeeId: string;
 }
 
 const DeleteEmployeeButton = ({ employeeId }: DeleteEmployeeButtonProps) => {

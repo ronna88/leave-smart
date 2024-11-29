@@ -25,7 +25,7 @@ const EditEmployeeButton = ({ employee }: EditEmployeeButtonProps) => {
       <EmployeeForm
         isOpen={dialogIsOpen}
         setIsOpen={setDialogIsOpen}
-        employeeId={employee.id}
+        id={employee.id}
         defaultValues={{ ...employee }}
       />
     </>
