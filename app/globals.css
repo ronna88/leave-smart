@@ -41,30 +41,30 @@ body {
     --radius: 0.5rem;
   }
   .dark {
-    --background: 0 0% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 9%;
-    --secondary: 0 0% 14.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 14.9%;
-    --muted-foreground: 0 0% 63.9%;
-    --accent: 0 0% 14.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 14.9%;
-    --input: 0 0% 14.9%;
-    --ring: 0 0% 83.1%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
+    --background: 220 15% 10%; /* Azul-escuro quase preto */
+    --foreground: 220 15% 90%; /* Azul bem claro para contraste */
+    --card: 220 15% 12%; /* Fundo do card em azul levemente diferente */
+    --card-foreground: 220 15% 90%; /* Texto no card */
+    --popover: 220 15% 14%; /* Fundo para popovers */
+    --popover-foreground: 220 15% 90%; /* Texto dos popovers */
+    --primary: 220 30% 50%; /* Azul intermediário para elementos primários */
+    --primary-foreground: 220 15% 95%; /* Texto em elementos primários */
+    --secondary: 220 10% 30%; /* Azul mais suave para elementos secundários */
+    --secondary-foreground: 220 15% 95%; /* Texto em elementos secundários */
+    --muted: 220 10% 25%; /* Azul escuro para itens desabilitados */
+    --muted-foreground: 220 10% 60%; /* Texto mais claro para elementos desabilitados */
+    --accent: 220 40% 55%; /* Azul mais vibrante para destaques */
+    --accent-foreground: 220 15% 98%; /* Texto em elementos de destaque */
+    --destructive: 0 70% 45%; /* Vermelho para ações destrutivas */
+    --destructive-foreground: 0 0% 98%; /* Texto em botões destrutivos */
+    --border: 220 10% 20%; /* Bordas mais discretas */
+    --input: 220 10% 25%; /* Fundo de inputs */
+    --ring: 220 40% 55%; /* Azul vibrante para estados de foco */
+    --chart-1: 220 50% 50%; /* Azul para gráficos */
+    --chart-2: 210 30% 45%; /* Azul mais acinzentado */
+    --chart-3: 30 25% 55%; /* Cinza neutro */
+    --chart-4: 280 20% 60%; /* Azul-arroxeado */
+    --chart-5: 340 35% 55%; /* Rosa claro */
   }
 }
 

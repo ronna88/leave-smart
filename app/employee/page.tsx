@@ -8,6 +8,14 @@ const EmployeePage = async () => {
   if (!userId) {
     redirect("/login");
   }
+  const empresa = await db.empresa.findMany({
+    where: {
+      userId: userId,
+    },
+  });
+  if (empresa.length === 0) {
+    redirect("/company");
+  }
 
   const employees = await db.funcionario.findMany({
     where: {

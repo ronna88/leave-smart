@@ -17,8 +17,10 @@ model Empresa {
   id              Int           @id @default(autoincrement())
   name            String
   cnpj            String        @unique
-  userId          String
-  user            String
+  userId          String        @unique
+  address         String
+  phone           String
+  email String
   dataCriacao     DateTime      @default(now())
   dataModificacao DateTime      @updatedAt
   funcionarios    Funcionario[]
