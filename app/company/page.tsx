@@ -3,7 +3,7 @@ import Navbar from "../_components/navbar";
 import { auth } from "@clerk/nextjs/server";
 import { Card, CardContent } from "../_components/ui/card";
 import { db } from "../_lib/prisma";
-import AddCompanyButton from "./add-company-button";
+import AddCompanyButton from "../_components/add-company-button";
 
 const CompanyPage = async () => {
   const { userId } = await auth();

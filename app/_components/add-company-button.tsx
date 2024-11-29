@@ -5,9 +5,9 @@ import {
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-} from "../_components/ui/tooltip";
-import { Button } from "../_components/ui/button";
-import CompanyForm from "../_components/companyform";
+} from "./ui/tooltip";
+import { Button } from "./ui/button";
+import CompanyForm from "./companyform";
 
 type Empresa = {
   name: string;

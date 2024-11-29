@@ -14,21 +14,21 @@ datasource db {
 }
 
 model Empresa {
-  id              Int           @id @default(autoincrement())
+  id              String        @id @default(uuid())
   name            String
   cnpj            String        @unique
   userId          String        @unique
   address         String
   phone           String
-  email String
+  email           String
   dataCriacao     DateTime      @default(now())
   dataModificacao DateTime      @updatedAt
   funcionarios    Funcionario[]
 }
 
 model Funcionario {
-  id                    Int                 @id @default(autoincrement())
-  empresaId             Int
+  id                    String              @id @default(uuid())
+  empresaId             String
   empresa               Empresa             @relation(fields: [empresaId], references: [id])
   name                  String
   cpf                   String              @unique
@@ -43,8 +43,8 @@ model Funcionario {
 }
 
 model PeriodoAquisitivo {
-  id              Int         @id @default(autoincrement())
-  funcionarioId   Int
+  id              String      @id @default(uuid())
+  funcionarioId   String
   funcionario     Funcionario @relation(fields: [funcionarioId], references: [id])
   dataInicio      DateTime
   dataFim         DateTime
@@ -56,8 +56,8 @@ model PeriodoAquisitivo {
 }
 
 model SolicitacaoFerias {
-  id            Int         @id @default(autoincrement())
-  funcionarioId Int
+  id            String      @id @default(uuid())
+  funcionarioId String
   funcionario   Funcionario @relation(fields: [funcionarioId], references: [id])
   dataInicio    DateTime
   dataFim       DateTime
@@ -66,20 +66,20 @@ model SolicitacaoFerias {
 }
 
 model Ferias {
-  id                  Int               @id @default(autoincrement())
-  funcionarioId       Int
+  id                  String            @id @default(uuid())
+  funcionarioId       String
   funcionario         Funcionario       @relation(fields: [funcionarioId], references: [id])
   dataInicio          DateTime
   dataFim             DateTime
-  periodoAquisitivoId Int
+  periodoAquisitivoId String
   periodoAquisitivo   PeriodoAquisitivo @relation(fields: [periodoAquisitivoId], references: [id])
   observacao          String?
   vendida             Boolean           @default(false)
 }
 
 model FeriasPendente {
-  id            Int         @id @default(autoincrement())
-  funcionarioId Int
+  id            String      @id @default(uuid())
+  funcionarioId String
   funcionario   Funcionario @relation(fields: [funcionarioId], references: [id])
   diasPendentes Int
   vencimento    DateTime
