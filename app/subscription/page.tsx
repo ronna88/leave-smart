@@ -1,4 +1,4 @@
-import { auth } from "@clerk/nextjs/server";
+import { auth, clerkClient } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 import Navbar from "../_components/navbar";
 import {
@@ -9,12 +9,18 @@ import {
 } from "../_components/ui/card";
 import { CheckIcon, CloudUploadIcon, XIcon } from "lucide-react";
 import AquirePlanButton from "./_components/acquire-plan-button";
+import { Badge } from "../_components/ui/badge";
 
 const SubscriptionPage = async () => {
   const { userId } = await auth();
   if (!userId) {
     redirect("/login");
   }
+
+  const user = await clerkClient().users.getUser(userId);
+  const hasEsstialPlan = user.publicMetadata.subscriptionPlan == "essential";
+  const hasProfessionalPlan =
+    user.publicMetadata.subscriptionPlan == "professional";
 
   return (
     <>
@@ -46,7 +52,12 @@ const SubscriptionPage = async () => {
             </CardContent>
           </Card>
           <Card className="flex w-[450px] flex-col justify-between">
-            <CardHeader className="border-b border-solid py-8">
+            <CardHeader className="relative border-b border-solid py-8">
+              {hasEsstialPlan && (
+                <Badge className="absolute left-4 top-4 bg-primary/30 text-primary">
+                  Ativo
+                </Badge>
+              )}
               <h2 className="text-center text-2xl font-semibold">
                 Plano Essencial
               </h2>
@@ -87,7 +98,12 @@ const SubscriptionPage = async () => {
           </Card>
 
           <Card className="flex w-[450px] flex-col justify-between">
-            <CardHeader className="border-b border-solid py-8">
+            <CardHeader className="relative border-b border-solid py-8">
+              {hasProfessionalPlan && (
+                <Badge className="absolute left-4 top-4 bg-primary/30 text-primary">
+                  Ativo
+                </Badge>
+              )}
               <h2 className="text-center text-2xl font-semibold">
                 Plano Profissional
               </h2>
