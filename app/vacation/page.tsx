@@ -65,7 +65,7 @@ const VactionPage = async () => {
           />
         </div>
         <div className="flex w-full items-center justify-center">
-          <div className="w-2/4">
+          <div className="w-4/5">
             <ScrollArea className="h-full">
               <DataTable
                 columns={vacationColumns}
