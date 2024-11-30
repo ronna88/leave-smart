@@ -39,7 +39,14 @@ const SubscriptionPage = async () => {
 
         <div className="flex justify-center gap-6">
           <Card className="w-[450px]">
-            <CardHeader className="border-b border-solid py-8">
+            <CardHeader className="relative border-b border-solid py-8">
+              {!hasEsstialPlan && !hasProfessionalPlan ? (
+                <Badge className="absolute left-4 top-4 bg-primary/30 text-primary">
+                  Ativo
+                </Badge>
+              ) : (
+                ""
+              )}
               <h2 className="text-center text-2xl font-semibold">
                 Plano Básico
               </h2>
@@ -54,7 +61,13 @@ const SubscriptionPage = async () => {
                 <CheckIcon className="text-primary" />
                 <p>
                   Apenas 5 funcionários{" "}
-                  <span className="font-semibold text-primary">
+                  <span
+                    className={
+                      !hasEsstialPlan && !hasProfessionalPlan
+                        ? "font-semibold text-primary"
+                        : ""
+                    }
+                  >
                     (
                     {!hasEsstialPlan && !hasProfessionalPlan
                       ? totalEmployee
@@ -89,7 +102,14 @@ const SubscriptionPage = async () => {
               <div className="flex items-center gap-2">
                 <CheckIcon className="text-primary" />
                 <p>
-                  Até 25 funcionários ({hasEsstialPlan ? totalEmployee : 0}/25)
+                  Até 25 funcionários{" "}
+                  <span
+                    className={
+                      hasEsstialPlan ? "font-semibold text-primary" : ""
+                    }
+                  >
+                    ({hasEsstialPlan ? totalEmployee : 0}/25)
+                  </span>
                 </p>
               </div>
               <div className="flex items-center gap-2">
@@ -137,9 +157,15 @@ const SubscriptionPage = async () => {
               <div className="flex items-center gap-2">
                 <CheckIcon className="text-primary" />
                 <p>
-                  Até 100 funcionários (
-                  {hasProfessionalPlan ? totalEmployee : 0}
-                  /100)
+                  Até 100 funcionários{" "}
+                  <span
+                    className={
+                      hasProfessionalPlan ? "font-bold text-primary" : ""
+                    }
+                  >
+                    ({hasProfessionalPlan ? totalEmployee : 0}
+                    /100)
+                  </span>
                 </p>
               </div>
               <div className="flex items-center gap-2">
