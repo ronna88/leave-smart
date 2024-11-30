@@ -60,6 +60,16 @@ const Navbar = () => {
         >
           Períodos Aquisitivos
         </Link>
+        <Link
+          href="/subscription"
+          className={
+            pathname === "/subscription"
+              ? "font-bold text-primary"
+              : "text-muted-foreground"
+          }
+        >
+          Assinatura
+        </Link>
       </div>
       <UserButton showName />
     </nav>

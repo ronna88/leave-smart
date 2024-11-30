@@ -1,0 +1,138 @@
+import { auth } from "@clerk/nextjs/server";
+import { redirect } from "next/navigation";
+import Navbar from "../_components/navbar";
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+} from "../_components/ui/card";
+import { CheckIcon, CloudUploadIcon, XIcon } from "lucide-react";
+import AquirePlanButton from "./_components/acquire-plan-button";
+
+const SubscriptionPage = async () => {
+  const { userId } = await auth();
+  if (!userId) {
+    redirect("/login");
+  }
+
+  return (
+    <>
+      <Navbar />
+      <div className="space-y-6 p-6">
+        <h1 className="text-2xl font-bold">Assinatura</h1>
+
+        <div className="flex justify-center gap-6">
+          <Card className="w-[450px]">
+            <CardHeader className="border-b border-solid py-8">
+              <h2 className="text-center text-2xl font-semibold">
+                Plano Básico
+              </h2>
+              <div className="flex items-center justify-center gap-3">
+                <span className="text-4xl">R$</span>
+                <span className="text-6xl font-semibold">0</span>
+                <span className="text-2xl text-muted-foreground">/mês</span>
+              </div>
+            </CardHeader>
+            <CardContent className="space-y-6 py-8">
+              <div className="flex items-center gap-2">
+                <CheckIcon className="text-primary" />
+                <p>Apenas 5 funcionários (0/5)</p>
+              </div>
+              <div className="flex items-center gap-2">
+                <XIcon />
+                <p>Relatórios de IA</p>
+              </div>
+            </CardContent>
+          </Card>
+          <Card className="flex w-[450px] flex-col justify-between">
+            <CardHeader className="border-b border-solid py-8">
+              <h2 className="text-center text-2xl font-semibold">
+                Plano Essencial
+              </h2>
+              <div className="flex items-center justify-center gap-3">
+                <span className="text-4xl">R$</span>
+                <span className="text-6xl font-semibold">19,90</span>
+                <span className="text-2xl text-muted-foreground">/mês</span>
+              </div>
+            </CardHeader>
+            <CardContent className="space-y-6 py-8">
+              <div className="flex items-center gap-2">
+                <CheckIcon className="text-primary" />
+                <p>Até 25 funcionários (0/25)</p>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckIcon className="text-primary" />
+                <p>Gestão detalhada dos períodos aquisitivos</p>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckIcon className="text-primary" />
+                <p>Relatórios de IA</p>
+              </div>
+              <div className="flex items-center gap-2">
+                <CloudUploadIcon className="text-primary" />
+                <p className="italic">
+                  Em implementação: notificação por email sobre vencimento de
+                  férias
+                </p>
+              </div>
+            </CardContent>
+            <CardFooter className="mb-0 mt-auto">
+              <AquirePlanButton
+                priceId={process.env.STRIPE_ESSENTIALS_PRICE_ID as string}
+              />
+            </CardFooter>
+          </Card>
+
+          <Card className="flex w-[450px] flex-col justify-between">
+            <CardHeader className="border-b border-solid py-8">
+              <h2 className="text-center text-2xl font-semibold">
+                Plano Profissional
+              </h2>
+              <div className="flex items-center justify-center gap-3">
+                <span className="text-4xl">R$</span>
+                <span className="text-6xl font-semibold">59,90</span>
+                <span className="text-2xl text-muted-foreground">/mês</span>
+              </div>
+            </CardHeader>
+            <CardContent className="space-y-6 py-8">
+              <div className="flex items-center gap-2">
+                <CheckIcon className="text-primary" />
+                <p>Até 100 funcionários (0/100)</p>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckIcon className="text-primary" />
+                <p>Gestão detalhada dos períodos aquisitivos</p>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckIcon className="text-primary" />
+                <p>Relatórios de IA</p>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckIcon className="text-primary" />
+                <p>
+                  Suporte prioritário por e-mail e chat com prazo de resposta de
+                  até 24h
+                </p>
+              </div>
+              <div className="flex items-center gap-2">
+                <CloudUploadIcon className="text-primary" />
+                <p className="italic">
+                  Em implementação: notificação por email sobre vencimento de
+                  férias
+                </p>
+              </div>
+            </CardContent>
+            <CardFooter>
+              <AquirePlanButton
+                priceId={process.env.STRIPE_PROFESSIONAL_PRICE_ID as string}
+              />
+            </CardFooter>
+          </Card>
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default SubscriptionPage;
