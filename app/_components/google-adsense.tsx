@@ -4,9 +4,6 @@ type Props = {
   pId: string;
 };
 const GoogleAdsense = ({ pId }: Props) => {
-  if (process.env.NODE_ENV !== "production") {
-    return null;
-  }
   return (
     <Script
       async

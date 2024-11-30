@@ -30,6 +30,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <GoogleAdsense pId="4465274251997439" />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} dark antialiased`}
       >
@@ -38,7 +41,6 @@ export default function RootLayout({
           {children}
         </ClerkProvider>
       </body>
-      <GoogleAdsense pId="4465274251997439" />
     </html>
   );
 }
