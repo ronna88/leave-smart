@@ -25,18 +25,6 @@ export const POST = async (request: Request) => {
       // Atualizar o usuário com o seu novo plano
       const { customer, subscription, subscription_details, total } =
         event.data.object;
-
-      console.log("invoice.paid");
-      console.log(event.data.object);
-      console.log(" ");
-      console.log("customer:  ", customer);
-      console.log(" ");
-      console.log("total:  ", total);
-      console.log(" ");
-      console.log("subscription_details: ", subscription_details);
-      console.log(" ");
-      console.log("subscription: ", subscription);
-
       let subscriptionPlan = "";
 
       switch (total) {
