@@ -27,7 +27,7 @@ interface PeriodoAquisitivoWithFuncionario extends PeriodoAquisitivo {
 export const periodColumns: ColumnDef<PeriodoAquisitivoWithFuncionario>[] = [
   {
     accessorKey: "funcionarioId",
-    header: "ID do Funcionário",
+    header: "Funcionário",
     cell: ({ row: { original: periodo } }) => periodo.funcionario.name,
   },
   {

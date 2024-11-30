@@ -25,19 +25,26 @@ import { Checkbox } from "./ui/checkbox";
 import InputMask from "react-input-mask";
 import { parse, isValid } from "date-fns";
 import { useEffect, useState } from "react";
+import { upsertVacation } from "../_actions/upsert-vacation";
 
 const formSchema = z.object({
   funcionarioId: z.string(),
   periodoAquisitivoId: z.string(),
   dataInicio: z.string().transform((v) => {
     const parsedDate = parse(v, "dd/MM/yyyy", new Date());
-    return isValid(parsedDate) ? parsedDate : null;
+    if (!isValid(parsedDate)) {
+      throw new Error("Invalid date");
+    }
+    return parsedDate;
   }),
   dataFim: z.string().transform((v) => {
     const parsedDate = parse(v, "dd/MM/yyyy", new Date());
-    return isValid(parsedDate) ? parsedDate : null;
+    if (!isValid(parsedDate)) {
+      throw new Error("Invalid date");
+    }
+    return parsedDate;
   }),
-  observacao: z.string(),
+  observacao: z.string().optional(),
 });
 
 type FormSchema = z.infer<typeof formSchema>;
@@ -54,7 +61,6 @@ interface VacationFormProps {
 
 const VacationForm = ({
   isOpen,
-  defaultValues,
   id,
   setIsOpen,
   employees,
@@ -67,18 +73,24 @@ const VacationForm = ({
       ? { ...ferias, observacao: ferias.observacao ?? "" }
       : undefined,
   });
+
   const [aquisitivosFuncionario, setAquisitivosFuncionario] = useState<
     PeriodoAquisitivo[]
   >([]);
 
   const onSubmit = async (data: FormSchema) => {
     console.log(data);
+
+    try {
+      await upsertVacation({ ...data, id });
+      setIsOpen(false);
+      form.reset();
+    } catch (error) {
+      console.error(error);
+    }
   };
 
   const isUpdate = Boolean(id);
-
-  console.log("isUpdate: ", isUpdate);
-  console.log(defaultValues);
 
   useEffect(() => {
     if (form.watch("funcionarioId")) {
@@ -88,7 +100,7 @@ const VacationForm = ({
       );
       setAquisitivosFuncionario(aquisitivos);
     }
-  }, [form.watch("funcionarioId")]);
+  }, [form, periodosAquisitivos]);
 
   return (
     <>
@@ -217,18 +229,7 @@ const VacationForm = ({
                   </FormItem>
                 )}
               />
-              <FormField
-                name="observacao"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Observação</FormLabel>
-                    <FormControl>
-                      <Input {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+
               <FormField
                 name="vendida"
                 render={({ field }) => (

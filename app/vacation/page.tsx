@@ -4,6 +4,8 @@ import { redirect } from "next/navigation";
 import { db } from "../_lib/prisma";
 import { ScrollArea } from "../_components/ui/scroll-area";
 import AddVacationButton from "../_components/add-vacation-button";
+import { DataTable } from "../_components/ui/data-table";
+import { vacationColumns } from "./_columns";
 
 const VactionPage = async () => {
   const { userId } = await auth();
@@ -37,6 +39,20 @@ const VactionPage = async () => {
     },
   });
 
+  const vacations = await db.ferias.findMany({
+    where: {
+      funcionario: {
+        empresa: {
+          userId: userId,
+        },
+      },
+    },
+    include: {
+      funcionario: true,
+      periodoAquisitivo: true,
+    },
+  });
+
   return (
     <>
       <Navbar />
@@ -50,7 +66,12 @@ const VactionPage = async () => {
         </div>
         <div className="flex w-full items-center justify-center">
           <div className="w-2/4">
-            <ScrollArea className="h-full"></ScrollArea>
+            <ScrollArea className="h-full">
+              <DataTable
+                columns={vacationColumns}
+                data={JSON.parse(JSON.stringify(vacations))}
+              />
+            </ScrollArea>
           </div>
         </div>
       </div>
