@@ -2,8 +2,30 @@
 import { Button } from "@/app/_components/ui/button";
 import { createStripeCheckout } from "../_actions/create-stripe-checkout";
 import { loadStripe } from "@stripe/stripe-js";
+import { useUser } from "@clerk/nextjs";
 
 const AquirePlanButton = ({ priceId }: { priceId: string }) => {
+  const { user } = useUser();
+  if (!user) {
+    return null;
+  }
+
+  const handleAcquiredPlanName = () => {
+    if (
+      priceId === process.env.NEXT_PUBLIC_STRIPE_ESSENTIALS_PRICE_ID &&
+      user.publicMetadata.subscriptionPlan === "essential"
+    ) {
+      return "Gerenciar Plano";
+    }
+    if (
+      priceId === process.env.NEXT_PUBLIC_STRIPE_PROFESSIONAL_PRICE_ID &&
+      user.publicMetadata.subscriptionPlan === "professional"
+    ) {
+      return "Gerenciar Plano";
+    }
+    return "Adquirir Plano";
+  };
+
   const handleAcquirePlanClick = async () => {
     const { sessionId } = await createStripeCheckout(priceId);
     if (!process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY) {
@@ -23,7 +45,7 @@ const AquirePlanButton = ({ priceId }: { priceId: string }) => {
       className="w-full rounded-full font-bold"
       onClick={handleAcquirePlanClick}
     >
-      Adquirir Plano
+      {handleAcquiredPlanName()}
     </Button>
   );
 };

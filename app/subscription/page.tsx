@@ -79,7 +79,9 @@ const SubscriptionPage = async () => {
             </CardContent>
             <CardFooter className="mb-0 mt-auto">
               <AquirePlanButton
-                priceId={process.env.STRIPE_ESSENTIALS_PRICE_ID as string}
+                priceId={
+                  process.env.NEXT_PUBLIC_STRIPE_ESSENTIALS_PRICE_ID as string
+                }
               />
             </CardFooter>
           </Card>
@@ -125,7 +127,9 @@ const SubscriptionPage = async () => {
             </CardContent>
             <CardFooter>
               <AquirePlanButton
-                priceId={process.env.STRIPE_PROFESSIONAL_PRICE_ID as string}
+                priceId={
+                  process.env.NEXT_PUBLIC_STRIPE_PROFESSIONAL_PRICE_ID as string
+                }
               />
             </CardFooter>
           </Card>
