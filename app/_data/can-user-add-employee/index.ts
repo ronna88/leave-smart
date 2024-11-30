@@ -17,18 +17,25 @@ export const canUserAddEmployee = async () => {
     },
   });
 
-  if (user.publicMetadata.subscriptionPlan === "Basic" && totalEmployees >= 5) {
+  if (
+    (user.publicMetadata.subscriptionPlan === "" ||
+      user.publicMetadata.subscriptionPlan == null) &&
+    totalEmployees >= 5
+  ) {
     return false;
   }
 
   if (
-    user.publicMetadata.subscriptionPlan === "Essential" &&
+    user.publicMetadata.subscriptionPlan === "essential" &&
     totalEmployees >= 25
   ) {
     return false;
   }
 
-  if (user.publicMetadata.subscriptionPlan === "Pro" && totalEmployees >= 100) {
+  if (
+    user.publicMetadata.subscriptionPlan === "professinal" &&
+    totalEmployees >= 100
+  ) {
     return false;
   }
 

@@ -10,12 +10,21 @@ import {
 import { CheckIcon, CloudUploadIcon, XIcon } from "lucide-react";
 import AquirePlanButton from "./_components/acquire-plan-button";
 import { Badge } from "../_components/ui/badge";
+import { db } from "../_lib/prisma";
 
 const SubscriptionPage = async () => {
   const { userId } = await auth();
   if (!userId) {
     redirect("/login");
   }
+
+  const totalEmployee = await db.funcionario.count({
+    where: {
+      empresa: {
+        userId: userId,
+      },
+    },
+  });
 
   const user = await clerkClient().users.getUser(userId);
   const hasEsstialPlan = user.publicMetadata.subscriptionPlan == "essential";
@@ -43,7 +52,16 @@ const SubscriptionPage = async () => {
             <CardContent className="space-y-6 py-8">
               <div className="flex items-center gap-2">
                 <CheckIcon className="text-primary" />
-                <p>Apenas 5 funcionários (0/5)</p>
+                <p>
+                  Apenas 5 funcionários{" "}
+                  <span className="font-semibold text-primary">
+                    (
+                    {!hasEsstialPlan && !hasProfessionalPlan
+                      ? totalEmployee
+                      : 0}
+                    /5)
+                  </span>
+                </p>
               </div>
               <div className="flex items-center gap-2">
                 <XIcon />
@@ -70,7 +88,9 @@ const SubscriptionPage = async () => {
             <CardContent className="space-y-6 py-8">
               <div className="flex items-center gap-2">
                 <CheckIcon className="text-primary" />
-                <p>Até 25 funcionários (0/25)</p>
+                <p>
+                  Até 25 funcionários ({hasEsstialPlan ? totalEmployee : 0}/25)
+                </p>
               </div>
               <div className="flex items-center gap-2">
                 <CheckIcon className="text-primary" />
@@ -116,7 +136,11 @@ const SubscriptionPage = async () => {
             <CardContent className="space-y-6 py-8">
               <div className="flex items-center gap-2">
                 <CheckIcon className="text-primary" />
-                <p>Até 100 funcionários (0/100)</p>
+                <p>
+                  Até 100 funcionários (
+                  {hasProfessionalPlan ? totalEmployee : 0}
+                  /100)
+                </p>
               </div>
               <div className="flex items-center gap-2">
                 <CheckIcon className="text-primary" />

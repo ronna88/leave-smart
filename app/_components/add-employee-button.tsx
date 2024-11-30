@@ -18,10 +18,10 @@ const AddEmployeeButton = ({ userCanAddEmployee }: AddEmployeeButtonProps) => {
   const [dialogIsOpen, setDialogIsOpen] = useState(false);
 
   return (
-    <>
-      <TooltipProvider>
-        <Tooltip>
-          <TooltipTrigger asChild>
+    <TooltipProvider>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <div className="inline-block">
             <Button
               className="rounded-full font-bold"
               onClick={() => setDialogIsOpen(true)}
@@ -30,15 +30,15 @@ const AddEmployeeButton = ({ userCanAddEmployee }: AddEmployeeButtonProps) => {
               Adicionar Funcionário
               <UserPlusIcon />
             </Button>
-          </TooltipTrigger>
-          <TooltipContent>
-            {!userCanAddEmployee &&
-              "Você atingiu o limite de funcionários. Atualize seu plano para adicionar mais."}
-          </TooltipContent>
-        </Tooltip>
-      </TooltipProvider>
+          </div>
+        </TooltipTrigger>
+        <TooltipContent>
+          {!userCanAddEmployee &&
+            "Você atingiu o limite de funcionários. Atualize seu plano para adicionar mais."}
+        </TooltipContent>
+      </Tooltip>
       <EmployeeForm isOpen={dialogIsOpen} setIsOpen={setDialogIsOpen} />
-    </>
+    </TooltipProvider>
   );
 };
 
