@@ -4,6 +4,7 @@ import "./globals.css";
 import { ClerkProvider } from "@clerk/nextjs";
 import { dark } from "@clerk/themes";
 import { Toaster } from "./_components/ui/sonner";
+import GoogleAdsense from "./_components/google-adsense";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -29,20 +30,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <head>
-        <head>
-          <meta
-            name="google-adsense-account"
-            content="ca-pub-4465274251997439"
-          ></meta>
-          <script
-            async
-            src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
-            data-ad-client="ca-pub-4465274251997439"
-            crossOrigin="anonymous"
-          ></script>
-        </head>
-      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} dark antialiased`}
       >
@@ -51,6 +38,7 @@ export default function RootLayout({
           {children}
         </ClerkProvider>
       </body>
+      <GoogleAdsense pId="4465274251997439" />
     </html>
   );
 }
