@@ -31,6 +31,10 @@ export default function RootLayout({
     <html lang="en">
       <head>
         <head>
+          <meta
+            name="google-adsense-account"
+            content="ca-pub-4465274251997439"
+          ></meta>
           <script
             async
             src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
