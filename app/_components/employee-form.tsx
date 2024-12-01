@@ -66,8 +66,6 @@ const EmployeeForm = ({
 
   const isUpdate = Boolean(id);
 
-  // console.log("isUpdate: ", isUpdate);
-  // console.log(defaultValues);
   return (
     <>
       <Dialog

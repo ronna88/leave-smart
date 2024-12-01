@@ -1,6 +1,6 @@
 "use client";
-
-import { Ferias } from "@prisma/client";
+import EditVacationButton from "@/app/_components/edit-vacation-button";
+import { Ferias, Funcionario, PeriodoAquisitivo } from "@prisma/client";
 import { ColumnDef } from "@tanstack/react-table";
 
 interface FeriasWithFuncionarioAndPeriodoAquisitivo extends Ferias {
@@ -17,6 +17,8 @@ interface FeriasWithFuncionarioAndPeriodoAquisitivo extends Ferias {
     id: string;
     name: string;
   };
+  periodosAquisitivos: PeriodoAquisitivo[];
+  employees: Funcionario[];
 }
 
 export const vacationColumns: ColumnDef<FeriasWithFuncionarioAndPeriodoAquisitivo>[] =
@@ -67,6 +69,18 @@ export const vacationColumns: ColumnDef<FeriasWithFuncionarioAndPeriodoAquisitiv
       },
     },
     {
+      accessorKey: "qtyDays",
+      header: "Total de Dias",
+      cell: ({ row: { original: ferias } }) => {
+        const diffTime = Math.abs(
+          new Date(ferias.dataFim).getTime() -
+            new Date(ferias.dataInicio).getTime(),
+        );
+        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24) + 1);
+        return diffDays;
+      },
+    },
+    {
       accessorKey: "vendida",
       header: "Férias Vendidas?",
       cell: ({ row: { original: ferias } }) => {
@@ -79,7 +93,11 @@ export const vacationColumns: ColumnDef<FeriasWithFuncionarioAndPeriodoAquisitiv
       cell: ({ row: { original: ferias } }) => {
         return (
           <div className="flex space-x-2">
-            <button>editar {ferias.id}</button>
+            <EditVacationButton
+              vacation={ferias}
+              employees={ferias.employees}
+              periodosAquisitivos={ferias.periodosAquisitivos}
+            />
             <button>excluir</button>
           </div>
         );

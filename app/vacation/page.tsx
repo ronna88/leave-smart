@@ -31,15 +31,21 @@ const VactionPage = async () => {
 
   const periodosAquisitivos = await db.periodoAquisitivo.findMany({
     where: {
+      status: {
+        in: ["Aberto", "Pendente", "Vencido"],
+      },
       funcionario: {
         empresa: {
           userId: userId,
         },
       },
     },
+    orderBy: {
+      dataInicio: "asc",
+    },
   });
 
-  const vacations = await db.ferias.findMany({
+  let vacations = await db.ferias.findMany({
     where: {
       funcionario: {
         empresa: {
@@ -52,6 +58,12 @@ const VactionPage = async () => {
       periodoAquisitivo: true,
     },
   });
+
+  vacations = vacations.map((vacation) => ({
+    ...vacation,
+    employees,
+    periodosAquisitivos,
+  }));
 
   return (
     <>
