@@ -113,11 +113,11 @@ const SubscriptionPage = async () => {
                 </p>
               </div>
               <div className="flex items-center gap-2">
-                <CheckIcon className="text-primary" />
+                <CloudUploadIcon className="text-primary" />
                 <p>Gestão detalhada dos períodos aquisitivos</p>
               </div>
               <div className="flex items-center gap-2">
-                <CheckIcon className="text-primary" />
+                <CloudUploadIcon className="text-primary" />
                 <p>Relatórios de IA</p>
               </div>
               <div className="flex items-center gap-2">
@@ -170,19 +170,20 @@ const SubscriptionPage = async () => {
               </div>
               <div className="flex items-center gap-2">
                 <CheckIcon className="text-primary" />
-                <p>Gestão detalhada dos períodos aquisitivos</p>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckIcon className="text-primary" />
-                <p>Relatórios de IA</p>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckIcon className="text-primary" />
                 <p>
                   Suporte prioritário por e-mail e chat com prazo de resposta de
                   até 24h
                 </p>
               </div>
+              <div className="flex items-center gap-2">
+                <CloudUploadIcon className="text-primary" />
+                <p>Gestão detalhada dos períodos aquisitivos</p>
+              </div>
+              <div className="flex items-center gap-2">
+                <CloudUploadIcon className="text-primary" />
+                <p>Relatórios de IA</p>
+              </div>
+
               <div className="flex items-center gap-2">
                 <CloudUploadIcon className="text-primary" />
                 <p className="italic">
