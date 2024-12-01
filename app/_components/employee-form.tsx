@@ -13,8 +13,12 @@ import {
 import { Input } from "./ui/input";
 import { Button } from "./ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "./ui/dialog";
-import { DatePicker } from "./ui/date-picker";
 import { upsertEmployee } from "../_actions/upsert-employee";
+import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
+import { cn } from "../_lib/utils";
+import { CalendarIcon } from "lucide-react";
+import { Calendar } from "./ui/calendar";
+import { ptBR } from "date-fns/locale";
 
 const formSchema = z.object({
   name: z.string().trim().min(1, { message: "Nome é obrigatório" }),
@@ -114,13 +118,68 @@ const EmployeeForm = ({
               <FormField
                 control={form.control}
                 name="dataAdmissao"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Data de Admissão</FormLabel>
-                    <DatePicker value={field.value} onChange={field.onChange} />
-                    <FormMessage />
-                  </FormItem>
-                )}
+                render={({ field }) => {
+                  return (
+                    <FormItem className="flex flex-col">
+                      <FormLabel>Data de Admissão</FormLabel>
+                      <Popover>
+                        <PopoverTrigger asChild>
+                          <FormControl>
+                            <Button
+                              variant={"outline"}
+                              className={cn(
+                                "w-full pl-3 text-left font-normal",
+                                !field.value && "text-muted-foreground",
+                              )}
+                            >
+                              {field.value
+                                ? new Date(field.value).toLocaleDateString()
+                                : "Selecione a data de fim"}{" "}
+                              <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                            </Button>
+                          </FormControl>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-auto p-0" align="start">
+                          <Calendar
+                            mode="single"
+                            selected={field.value}
+                            locale={ptBR}
+                            onSelect={field.onChange}
+                            initialFocus
+                            captionLayout="dropdown"
+                            fromYear={new Date().getFullYear() - 10}
+                            toYear={new Date().getFullYear() + 1}
+                            styles={{
+                              caption_dropdowns: {
+                                display: "flex",
+                                flexDirection: "row",
+                                paddingLeft: "3px",
+                              },
+                              caption_label: {
+                                display: "none",
+                              },
+                              dropdown_year: {
+                                color: "grey",
+                                padding: "3px",
+                              },
+                              dropdown_month: {
+                                color: "grey",
+                                padding: "3px",
+                              },
+                              dropdown: {
+                                backgroundColor: "bg-primary-background",
+                                borderRadius: "20px",
+                                padding: "3px",
+                                textTransform: "capitalize",
+                              },
+                            }}
+                          />
+                        </PopoverContent>
+                      </Popover>
+                      <FormMessage />
+                    </FormItem>
+                  );
+                }}
               />
 
               <Button type="submit">
