@@ -7,8 +7,8 @@ export function gerarPeriodosAquisitivos(dataAdmissao: Date) {
   const totalAnos = hoje.getFullYear() - inicio.getFullYear();
 
   for (let i = 0; i <= totalAnos; i++) {
-    const inicioPeriodo = addDays(addMonths(inicio, i * 12), -1);
-    const fimPeriodo = addDays(addMonths(inicio, (i + 1) * 12), -2);
+    const inicioPeriodo = addMonths(inicio, i * 12);
+    const fimPeriodo = addDays(addMonths(inicio, (i + 1) * 12), -1);
 
     let status = "Aberto";
     if (
