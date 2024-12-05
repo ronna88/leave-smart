@@ -8,7 +8,14 @@ import { redirect } from "next/navigation";
 import { db } from "../_lib/prisma";
 import PaginationPeriod from "../_components/period-pagination";
 
-const PeriodPage = async ({ searchParams }) => {
+interface SearchParams {
+  page?: string;
+}
+
+interface PeriodPageProps {
+  searchParams: SearchParams;
+}
+const PeriodPage = async ({ searchParams }: PeriodPageProps) => {
   const { userId } = await auth();
   if (!userId) {
     redirect("/login");
