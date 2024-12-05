@@ -29,7 +29,7 @@ const PeriodPage = async ({ searchParams }: PeriodPageProps) => {
     redirect("/company");
   }
 
-  const page = parseInt(searchParams.page) || 1;
+  const page = parseInt(searchParams.page ?? "1");
   const pageSize = 50;
   const skip = (page - 1) * pageSize;
 
