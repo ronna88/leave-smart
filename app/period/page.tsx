@@ -23,7 +23,7 @@ const PeriodPage = async ({ searchParams }) => {
   }
 
   const page = parseInt(searchParams.page) || 1;
-  const pageSize = 3;
+  const pageSize = 50;
   const skip = (page - 1) * pageSize;
 
   const periods = await db.periodoAquisitivo.findMany({
