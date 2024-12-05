@@ -1,3 +1,4 @@
+// app/period/page.tsx
 import { auth } from "@clerk/nextjs/server";
 import Navbar from "../_components/navbar";
 import { DataTable } from "../_components/ui/data-table";
@@ -5,8 +6,9 @@ import { ScrollArea } from "../_components/ui/scroll-area";
 import { periodColumns } from "./_columns/index";
 import { redirect } from "next/navigation";
 import { db } from "../_lib/prisma";
+import PaginationPeriod from "../_components/period-pagination";
 
-const PeriodPage = async () => {
+const PeriodPage = async ({ searchParams }) => {
   const { userId } = await auth();
   if (!userId) {
     redirect("/login");
@@ -20,6 +22,10 @@ const PeriodPage = async () => {
     redirect("/company");
   }
 
+  const page = parseInt(searchParams.page) || 1;
+  const pageSize = 3;
+  const skip = (page - 1) * pageSize;
+
   const periods = await db.periodoAquisitivo.findMany({
     where: {
       funcionario: {
@@ -31,9 +37,21 @@ const PeriodPage = async () => {
     include: {
       funcionario: true,
     },
+    skip: skip,
+    take: pageSize,
   });
 
-  console.log("Periods: ", periods);
+  const totalPeriods = await db.periodoAquisitivo.count({
+    where: {
+      funcionario: {
+        empresa: {
+          userId: userId,
+        },
+      },
+    },
+  });
+
+  const totalPages = Math.ceil(totalPeriods / pageSize);
 
   return (
     <>
@@ -52,6 +70,7 @@ const PeriodPage = async () => {
                 data={JSON.parse(JSON.stringify(periods))}
               />
             </ScrollArea>
+            <PaginationPeriod currentPage={page} totalPages={totalPages} />
           </div>
         </div>
       </div>
