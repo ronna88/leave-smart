@@ -60,11 +60,11 @@ body {
     --border: 220 10% 20%; /* Bordas mais discretas */
     --input: 220 10% 25%; /* Fundo de inputs */
     --ring: 220 40% 55%; /* Azul vibrante para estados de foco */
-    --chart-1: 220 50% 50%; /* Azul para gráficos */
+    --chart-3: 220 50% 50%; /* Azul para gráficos */
     --chart-2: 210 30% 45%; /* Azul mais acinzentado */
-    --chart-3: 30 25% 55%; /* Cinza neutro */
+    --chart-5: 30 25% 55%; /* Cinza neutro */
     --chart-4: 280 20% 60%; /* Azul-arroxeado */
-    --chart-5: 340 35% 55%; /* Rosa claro */
+    --chart-1: 340 35% 55%; /* Rosa claro */
   }
 }
 

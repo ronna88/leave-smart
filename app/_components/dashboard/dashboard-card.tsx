@@ -3,17 +3,18 @@ import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 interface DashboardCardProps {
   title: string;
   value: number;
-  color: string;
 }
 
-const DashboardCard = ({ title, value, color }: DashboardCardProps) => {
+const DashboardCard = ({ title, value }: DashboardCardProps) => {
   return (
-    <Card>
+    <Card className="flex min-h-48 min-w-72 max-w-72 flex-col items-center">
       <CardHeader>
-        <CardTitle className="font-normal">{title}</CardTitle>
+        <CardTitle className="py-2 text-4xl font-bold text-primary">
+          {value}
+        </CardTitle>
       </CardHeader>
-      <CardContent className="flex justify-center">
-        <span className={`text-4xl font-bold ${color}`}>{value}</span>
+      <CardContent className="text-center">
+        <span className="text-lg font-medium">{title}</span>
       </CardContent>
     </Card>
   );

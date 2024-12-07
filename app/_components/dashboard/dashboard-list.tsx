@@ -5,6 +5,13 @@ import {
   CardHeader,
   CardTitle,
 } from "../ui/card";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHeader,
+  TableRow,
+} from "../ui/table";
 
 interface DashboardListProps {
   title: string;
@@ -65,29 +72,39 @@ const DashboardList = ({
           <CardTitle className="font-normal">{title}</CardTitle>
           <CardDescription>{description}</CardDescription>
         </CardHeader>
-        <CardContent className="grid gap-4">
-          {periodosAquisitivos?.map((periodo) => (
-            <div
-              className="flex flex-row justify-between gap-2 px-20"
-              key={periodo.id}
-            >
-              <p className="">{periodo.funcionario.name}</p>
-              <p>
-                Status:{" "}
-                <span className={getColor(periodo.status)}>
-                  {periodo.status}
-                </span>
-                {"  | "}
-                {calcularDiasVencidosOuRestantes(periodo.dataFim)
-                  .diasVencidos !== undefined
-                  ? `${calcularDiasVencidosOuRestantes(periodo.dataFim).diasVencidos} dias vencidos`
-                  : `${calcularDiasVencidosOuRestantes(periodo.dataFim).diasRestantes} dias restantes`}{" "}
-                {" | Período Aquisitivo: "}
-                {periodo.dataInicio.toLocaleDateString()} -{" "}
-                {periodo.dataFim.toLocaleDateString()}
-              </p>
-            </div>
-          ))}
+        <CardContent>
+          <Table className="text-center">
+            <TableHeader className="bg-background">
+              <TableRow className="font-bold">
+                <TableCell>Colaborador</TableCell>
+                <TableCell>Status</TableCell>
+                <TableCell>Dif Dias</TableCell>
+                <TableCell>Período Aquisitivo</TableCell>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {periodosAquisitivos?.map((periodo) => (
+                <TableRow key={periodo.id}>
+                  <TableCell>{periodo.funcionario.name}</TableCell>
+                  <TableCell>
+                    <span className={getColor(periodo.status)}>
+                      {periodo.status}
+                    </span>
+                  </TableCell>
+                  <TableCell>
+                    {calcularDiasVencidosOuRestantes(periodo.dataFim)
+                      .diasVencidos !== undefined
+                      ? `${calcularDiasVencidosOuRestantes(periodo.dataFim).diasVencidos} dias vencidos`
+                      : `${calcularDiasVencidosOuRestantes(periodo.dataFim).diasRestantes} dias restantes`}
+                  </TableCell>
+                  <TableCell>
+                    {periodo.dataInicio.toLocaleDateString()} -{" "}
+                    {periodo.dataFim.toLocaleDateString()}
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
         </CardContent>
       </Card>
     </>

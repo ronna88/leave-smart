@@ -4,6 +4,8 @@ import Navbar from "./_components/navbar";
 import { db } from "./_lib/prisma";
 import DashboardCard from "./_components/dashboard/dashboard-card";
 import DashboardList from "./_components/dashboard/dashboard-list";
+import PieChartComponent from "./_components/dashboard/dashboard-pie";
+import BarChartComponent from "./_components/dashboard/dashboard-bar";
 
 const Home = async () => {
   const { userId } = await auth();
@@ -20,14 +22,9 @@ const Home = async () => {
     redirect("/company");
   }
 
-  const diasDisponiveis = await db.periodoAquisitivo.count({
+  const totalFuncionarios = await db.funcionario.count({
     where: {
-      funcionario: {
-        empresaId: empresa[0].id,
-      },
-      diasDisponiveis: {
-        gt: 0,
-      },
+      empresaId: empresa[0].id,
     },
   });
 
@@ -39,7 +36,7 @@ const Home = async () => {
       status: "Vencido",
     },
   });
-  const totalAberto = await db.periodoAquisitivo.count({
+  const totalAbertos = await db.periodoAquisitivo.count({
     where: {
       funcionario: {
         empresaId: empresa[0].id,
@@ -48,7 +45,7 @@ const Home = async () => {
     },
   });
 
-  const totalPendente = await db.periodoAquisitivo.count({
+  const totalPendentes = await db.periodoAquisitivo.count({
     where: {
       funcionario: {
         empresaId: empresa[0].id,
@@ -74,6 +71,49 @@ const Home = async () => {
     },
   });
 
+  const totalFuncionariosComFeriasVencidas = await db.funcionario.count({
+    where: {
+      empresaId: empresa[0].id,
+      periodosAquisitivos: {
+        some: {
+          dataFim: {
+            lte: new Date(new Date().setMonth(new Date().getMonth() - 1)),
+          },
+        },
+      },
+    },
+  });
+
+  const totalFuncionariosComFeriasPendentes = await db.funcionario.count({
+    where: {
+      empresaId: empresa[0].id,
+      periodosAquisitivos: {
+        some: {
+          status: "Pendente",
+        },
+      },
+    },
+  });
+
+  const totalFuncionariosComFeriasAbertas = await db.funcionario.count({
+    where: {
+      empresaId: empresa[0].id,
+      periodosAquisitivos: {
+        some: {
+          status: "Aberto",
+        },
+      },
+    },
+  });
+
+  const totalPeriodosAquisivitivos = await db.periodoAquisitivo.count({
+    where: {
+      funcionario: {
+        empresaId: empresa[0].id,
+      },
+    },
+  });
+
   return (
     <>
       <Navbar />
@@ -84,31 +124,50 @@ const Home = async () => {
         </div>
 
         {/* Coluna central */}
-        <div className="col-span-8 grid grid-cols-1">
-          <div className="flex justify-center py-8">
-            <div className="flex gap-4">
+        <div className="col-span-8 grid grid-cols-1 gap-2">
+          <div className="flex justify-center pt-2">
+            <div className="flex gap-2">
               <DashboardCard
-                title="Períodos Aquisitivos Abertos"
-                value={diasDisponiveis}
-                color="text-green-500"
+                title="Total de Colaboradores"
+                value={totalFuncionarios}
               />
               <DashboardCard
-                title="Total de Férias Vencidas"
-                value={totalVencidos}
-                color="text-red-500"
+                title="Colaboradores com Férias Vencidas"
+                value={totalFuncionariosComFeriasVencidas}
               />
               <DashboardCard
                 title="Total de Férias Pendentes"
-                value={totalPendente}
-                color="text-orange-500"
+                value={totalPendentes}
               />
               <DashboardCard
-                title="Total de Férias Abertas"
-                value={totalAberto}
-                color="text-blue-500"
+                title="Total de Períodos Aquisitivos em Aberto"
+                value={totalAbertos}
               />
             </div>
           </div>
+
+          <div className="flex items-center justify-center">
+            <div className="grid w-10/12 grid-cols-2 gap-2">
+              <PieChartComponent
+                totalVencidos={totalVencidos}
+                totalAbertos={totalAbertos}
+                totalPendentes={totalPendentes}
+                totalPeriodosAquisivitivos={totalPeriodosAquisivitivos}
+              />
+              <BarChartComponent
+                totalFuncionariosComFeriasVencidas={
+                  totalFuncionariosComFeriasVencidas
+                }
+                totalFuncionariosComFeriasPendentes={
+                  totalFuncionariosComFeriasPendentes
+                }
+                totalFuncionariosComFeriasAbertas={
+                  totalFuncionariosComFeriasAbertas
+                }
+              />
+            </div>
+          </div>
+
           <div className="flex w-11/12 justify-center gap-4 justify-self-center">
             <DashboardList
               title="Períodos Aquisitivos Vencidos e próximos a vencer"

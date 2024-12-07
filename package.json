@@ -38,6 +38,7 @@
     "react-dom": "^18",
     "react-hook-form": "^7.53.2",
     "react-input-mask": "^2.0.4",
+    "recharts": "^2.14.1",
     "sonner": "^1.7.0",
     "stripe": "^17.3.1",
     "tailwind-merge": "^2.5.5",
