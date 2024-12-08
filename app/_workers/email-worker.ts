@@ -1,7 +1,15 @@
 import nodemailer from "nodemailer";
-import { consumeMessages } from "../lib/rabbitmq";
+import { consumeQueue } from "@/app/_lib/rabbitmq";
 
-async function sendEmail({ to, subject, body }) {
+async function sendEmail({
+  to,
+  subject,
+  body,
+}: {
+  to: string;
+  subject: string;
+  body: string;
+}) {
   // Configure o transporte do Nodemailer
   const transporter = nodemailer.createTransport({
     service: "gmail", // Ou use outro provedor
@@ -24,8 +32,9 @@ async function sendEmail({ to, subject, body }) {
 
 (async () => {
   console.log("Iniciando consumidor de e-mails...");
-  await consumeMessages("email-queue", async (message) => {
+  await consumeQueue("email-queue", async (msg: string) => {
     try {
+      const message = JSON.parse(msg);
       await sendEmail(message);
     } catch (error) {
       console.error("Erro ao enviar e-mail:", error);
