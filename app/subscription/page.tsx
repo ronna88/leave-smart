@@ -117,16 +117,14 @@ const SubscriptionPage = async () => {
                 <p>Gestão detalhada dos períodos aquisitivos</p>
               </div>
               <div className="flex items-center gap-2">
-                <CloudUploadIcon className="text-primary" />
-                <p className="italic">Em implementação: Relatórios de IA</p>
+                <CheckIcon className="text-primary" />
+                <p className="">
+                  Notificação por email sobre vencimento de férias
+                </p>
               </div>
-
               <div className="flex items-center gap-2">
                 <CloudUploadIcon className="text-primary" />
-                <p className="italic">
-                  Em implementação: notificação por email sobre vencimento de
-                  férias
-                </p>
+                <p className="italic">Em implementação: Relatórios de IA</p>
               </div>
             </CardContent>
             <CardFooter className="mb-0 mt-auto">
@@ -181,16 +179,14 @@ const SubscriptionPage = async () => {
                 <p>Gestão detalhada dos períodos aquisitivos</p>
               </div>
               <div className="flex items-center gap-2">
-                <CloudUploadIcon className="text-primary" />
-                <p className="italic">Em implementação: Relatórios de IA</p>
+                <CheckIcon className="text-primary" />
+                <p className="">
+                  Notificação por email sobre vencimento de férias
+                </p>
               </div>
-
               <div className="flex items-center gap-2">
                 <CloudUploadIcon className="text-primary" />
-                <p className="italic">
-                  Em implementação: notificação por email sobre vencimento de
-                  férias
-                </p>
+                <p className="italic">Em implementação: Relatórios de IA</p>
               </div>
             </CardContent>
             <CardFooter>
