@@ -3,7 +3,11 @@ import nodemailer from "nodemailer";
 
 export async function GET() {
   try {
-    const connection = await connect(process.env.RABBITMQ_URL);
+    const rabbitmqUrl = process.env.RABBITMQ_URL;
+    if (!rabbitmqUrl) {
+      throw new Error("RABBITMQ_URL is not defined");
+    }
+    const connection = await connect(rabbitmqUrl);
     const channel = await connection.createChannel();
     const queue = "email-queue";
 
@@ -59,9 +63,16 @@ export async function GET() {
       { status: 200 },
     );
   } catch (error) {
-    console.error("Erro ao processar mensagens:", error);
-    return new Response(JSON.stringify({ error: error.message }), {
-      status: 500,
-    });
+    if (error instanceof Error) {
+      console.error("Erro ao processar mensagens:", error);
+      return new Response(JSON.stringify({ error: error.message }), {
+        status: 500,
+      });
+    } else {
+      console.error("Erro ao processar mensagens:", error);
+      return new Response(JSON.stringify({ error: "Unknown error" }), {
+        status: 500,
+      });
+    }
   }
 }
