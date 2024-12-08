@@ -1,4 +1,3 @@
-// app/_lib/rabbitmq.ts
 import amqp from "amqplib";
 
 let channel: amqp.Channel;
