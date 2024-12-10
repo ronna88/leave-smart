@@ -13,6 +13,9 @@ const Home = async () => {
     redirect("/login");
   }
 
+  //TODO: Implementar as notificações de férias vencidas e próximas a vencer para o usuário
+  // notificações por email
+
   const empresa = await db.empresa.findMany({
     where: {
       userId: userId,

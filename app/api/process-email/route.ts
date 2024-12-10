@@ -2,6 +2,8 @@ import { connect } from "amqplib";
 import nodemailer from "nodemailer";
 
 export async function GET() {
+  console.log("Processando mensagens...");
+
   try {
     const rabbitmqUrl = process.env.RABBITMQ_URL;
     if (!rabbitmqUrl) {

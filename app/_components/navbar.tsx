@@ -1,11 +1,28 @@
 "use client";
+
+import { useTheme } from "next-themes";
 import { UserButton } from "@clerk/nextjs";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Button } from "./ui/button";
+import { dark } from "@clerk/themes";
+
+// Carregando ícones dinamicamente para evitar problemas de SSR
+const SunIcon = dynamic(
+  () => import("lucide-react").then((mod) => mod.SunIcon),
+  { ssr: false },
+);
+const MoonIcon = dynamic(
+  () => import("lucide-react").then((mod) => mod.MoonIcon),
+  { ssr: false },
+);
 
 const Navbar = () => {
   const pathname = usePathname();
+  const { theme, setTheme } = useTheme();
+
   return (
     <nav className="flex justify-between border-b border-solid px-8 py-4">
       <div className="flex items-center gap-10">
@@ -71,7 +88,26 @@ const Navbar = () => {
           Assinatura
         </Link>
       </div>
-      <UserButton showName />
+      <div className="flex items-center gap-6">
+        {/* Botão para alternância de tema */}
+        <Button
+          variant="ghost"
+          onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+        >
+          {theme === "dark" ? <SunIcon size={24} /> : <MoonIcon size={24} />}
+        </Button>
+
+        {theme === "dark" ? (
+          <UserButton
+            showName
+            appearance={{
+              baseTheme: dark,
+            }}
+          />
+        ) : (
+          <UserButton showName />
+        )}
+      </div>
     </nav>
   );
 };
